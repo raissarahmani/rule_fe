@@ -59,36 +59,6 @@ export default function RatePage() {
     }
   }, []);
 
-  // useEffect(() => {
-  //   let isMounted = true;
-
-  //   getFinalRate()
-  //     .then((data) => {
-  //       if (isMounted) {
-  //         const formattedData: EditableRateData[] = (data || []).map((item) => ({
-  //           ...item,
-  //           margin_sell_input: item.margin_sell ?? 0,
-  //           margin_buy_input: item.margin_buy ?? 0,
-  //         }));
-
-  //         setRates(formattedData);
-  //         setLastUpdate(formatDateTime(new Date().toISOString()));
-  //       }
-  //     })
-  //     .catch((error) => {
-  //       console.error("Failed to fetch rates on mount:", error);
-  //     })
-  //     .finally(() => {
-  //       if (isMounted) {
-  //         setLoading(false);
-  //       }
-  //     });
-
-  //   return () => {
-  //     isMounted = false;
-  //   };
-  // }, []);
-
   useEffect(() => {
     let isMounted = true;
 
@@ -130,35 +100,75 @@ export default function RatePage() {
       try {
         setSubmitting(true);
 
-        const updatePromises = rates
-          .filter((item) => {
-            const sellChanged =
-              item.margin_sell_input !== undefined &&
-              Number(item.margin_sell_input) !== item.margin_sell;
-            const buyChanged =
-              item.margin_buy_input !== undefined &&
-              Number(item.margin_buy_input) !== item.margin_buy;
-
-            return sellChanged || buyChanged;
-          })
-          .map((item) => {
-            const payload: UpdateMarginRequest = {
-              id: item.id,
-              margin_sell: Number(item.margin_sell_input) ?? item.margin_sell,
-              margin_buy: Number(item.margin_buy_input) ?? item.margin_buy,
-            };
-
-            return updateMargin(payload);
+        const changedItems = rates.filter((item) => {
+          const sellChanged =
+            item.margin_sell_input !== undefined &&
+            String(item.margin_sell_input).trim() !== "" &&
+            Number(item.margin_sell_input) !== item.margin_sell;
+          
+          const buyChanged =
+            item.margin_buy_input !== undefined &&
+            String(item.margin_buy_input).trim() !== "" &&
+            Number(item.margin_buy_input) !== item.margin_buy;
+          
+          return sellChanged || buyChanged;
+        });
+      
+        const hasZeroMargin = changedItems.some((item) => {
+          const nextSell =
+            item.margin_sell_input !== undefined && String(item.margin_sell_input).trim() !== ""
+              ? Number(item.margin_sell_input)
+              : item.margin_sell;
+        
+          const nextBuy =
+            item.margin_buy_input !== undefined && String(item.margin_buy_input).trim() !== ""
+              ? Number(item.margin_buy_input)
+              : item.margin_buy;
+        
+          return (
+            Number.isNaN(nextSell) ||
+            Number.isNaN(nextBuy) ||
+            nextSell === 0 ||
+            nextBuy === 0
+          );
+        });
+      
+        if (hasZeroMargin) {
+          toast.error("Gagal", {
+            description: "Margin tidak bisa bernilai nol",
           });
-
+          return;
+        }
+      
+        const updatePromises = changedItems.map((item) => {
+          const nextSell =
+            item.margin_sell_input !== undefined && String(item.margin_sell_input).trim() !== ""
+              ? Number(item.margin_sell_input)
+              : item.margin_sell;
+        
+          const nextBuy =
+            item.margin_buy_input !== undefined && String(item.margin_buy_input).trim() !== ""
+              ? Number(item.margin_buy_input)
+              : item.margin_buy;
+        
+          const payload: UpdateMarginRequest = {
+            id: item.id,
+            margin_sell: nextSell,
+            margin_buy: nextBuy,
+          };
+        
+          return updateMargin(payload);
+        });
+      
         if (updatePromises.length > 0) {
           await Promise.all(updatePromises);
-
+        
           toast.success("Success!", {
-            description: "Permintaan perubahan margin berhasil dikirim dan dalam proses otorisasi",
+            description:
+              "Permintaan perubahan margin berhasil dikirim dan dalam proses otorisasi",
           });
         }
-
+      
         setIsEditing(false);
         await fetchRates();
       } catch (error) {
