@@ -112,7 +112,7 @@ export default function RatePage() {
     };
   }, [fetchRates]);
 
-  const handleMarginChange = (
+  const handleMarginChange = useCallback((
     id: string,
     field: "margin_sell_input" | "margin_buy_input",
     val: string
@@ -122,7 +122,7 @@ export default function RatePage() {
         item.id === id ? { ...item, [field]: val } : item
       )
     );
-  };
+  }, []);
 
   const handleToggleEdit = async () => {
     if (!canEdit(user, "rate")) return;

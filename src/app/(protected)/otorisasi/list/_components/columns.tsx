@@ -145,12 +145,12 @@ export const rateColumns: ColumnDef<MarginHistoryResponse>[] = [
   },
   {
     accessorKey: "base_sell_rate",
-    header: "Rate Jual BCA",
+    header: "Rate Dasar Jual",
     cell: ({ row }) => <span>{formatNumber(row.getValue("base_sell_rate"))}</span>,
   },
   {
     accessorKey: "base_buy_rate",
-    header: "Rate Beli BCA",
+    header: "Rate Dasar Beli",
     cell: ({ row }) => <span>{formatNumber(row.getValue("base_buy_rate"))}</span>,
   },
   {

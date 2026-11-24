@@ -33,7 +33,7 @@ export function MarginDetailCard({ data }: MarginDetailCardProps) {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-7 gap-4 bg-muted/30 p-4 rounded-lg">
             <div>
-              <p className="text-foreground font-medium">Rate Jual BCA</p>
+              <p className="text-foreground font-medium">Rate Dasar Jual</p>
               <p className="text-foreground">
                 {data.base_sell_rate
                   ? `${data.base_sell_rate.toLocaleString("id-ID")}`
@@ -41,7 +41,7 @@ export function MarginDetailCard({ data }: MarginDetailCardProps) {
               </p>
             </div>
             <div>
-              <p className="text-foreground font-medium">Rate Beli BCA</p>
+              <p className="text-foreground font-medium">Rate Dasar Beli</p>
               <p className="text-foreground">
                 {data.base_buy_rate
                   ? `${data.base_buy_rate.toLocaleString("id-ID")}`
@@ -103,7 +103,7 @@ export function MarginDetailCard({ data }: MarginDetailCardProps) {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-7 gap-4 bg-muted/30 p-4 rounded-lg">
             <div>
-              <p className="text-foreground font-medium">Rate Jual BCA</p>
+              <p className="text-foreground font-medium">Rate Dasar Jual</p>
               <p className="text-foreground">
                 {data.base_sell_rate
                   ? `${data.base_sell_rate.toLocaleString("id-ID")}`
@@ -111,7 +111,7 @@ export function MarginDetailCard({ data }: MarginDetailCardProps) {
               </p>
             </div>
             <div>
-              <p className="text-foreground font-medium">Rate Beli BCA</p>
+              <p className="text-foreground font-medium">Rate Dasar Beli</p>
               <p className="text-foreground">
                 {data.base_buy_rate
                   ? `${data.base_buy_rate.toLocaleString("id-ID")}`
