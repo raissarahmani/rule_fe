@@ -43,6 +43,7 @@ const ccyToCountryCode: Record<string, string> = {
   SGD: "SG",
   AUD: "AU",
   HKD: "HK",
+  SAR: "SA"
 };
 
 const formatNumber = (val?: number) =>
@@ -77,7 +78,7 @@ export const getColumns = ({
   },
   {
     accessorKey: "base_sell_rate",
-    header: "Rate Jual BCA",
+    header: "Rate Dasar Jual",
     cell: ({ row }) => (
       <div className="flex justify-between items-center gap-1.5 text-muted-foreground">
         <span>{formatNumber(row.original.base_sell_rate)}</span>
@@ -87,7 +88,7 @@ export const getColumns = ({
   },
   {
     accessorKey: "base_buy_rate",
-    header: "Rate Beli BCA",
+    header: "Rate Dasar Beli",
     cell: ({ row }) => (
       <div className="flex justify-between items-center gap-1.5 text-muted-foreground">
         <span>{formatNumber(row.original.base_buy_rate)}</span>

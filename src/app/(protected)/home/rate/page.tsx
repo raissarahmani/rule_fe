@@ -281,12 +281,12 @@ export default function RatePage() {
                       refreshing ? "animate-spin" : ""
                     }`}
                   />
-                  Refresh Rate BCA
+                  Refresh Rate
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground">
                 Catatan: <br />
-                Rate BCA diperbarui otomatis setiap 1 menit dari API BCA. Perubahan margin akan langsung berdampak pada transaksi nasabah.
+                Rate diperbarui otomatis setiap 1 menit dari API. Perubahan margin akan langsung berdampak pada transaksi nasabah.
               </p>
             </CardContent>
           </Card>
