@@ -47,7 +47,10 @@ const ccyToCountryCode: Record<string, string> = {
 };
 
 const formatNumber = (val?: number) =>
-  val !== undefined ? val.toLocaleString("en-US") : "0";
+  (val ?? 0).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 
 export const getColumns = ({
   isEditing,
@@ -103,13 +106,20 @@ export const getColumns = ({
       if (isEditing) {
         return (
           <Input
-            type="number"
-            step="any"
+            type="text"
+            inputMode="decimal"
             className="h-8 w-28"
-            value={row.original.margin_sell_input ?? ""}
+            value={typeof row.original.margin_sell_input === "number"
+              ? row.original.margin_sell_input.toFixed(2)
+              : row.original.margin_sell_input ?? ""}
             onChange={(e) =>
               onMarginChange(row.original.id, "margin_sell_input", e.target.value)
             }
+            onBlur={(e) => {
+              if (typeof row.original.margin_sell_input === "string" && e.target.value !== "" && Number.isFinite(Number(e.target.value))) {
+                onMarginChange(row.original.id, "margin_sell_input", Number(e.target.value).toFixed(2));
+              }
+            }}
           />
         );
       }
@@ -123,13 +133,20 @@ export const getColumns = ({
       if (isEditing) {
         return (
           <Input
-            type="number"
-            step="any"
+            type="text"
+            inputMode="decimal"
             className="h-8 w-28"
-            value={row.original.margin_buy_input ?? ""}
+            value={typeof row.original.margin_buy_input === "number"
+              ? row.original.margin_buy_input.toFixed(2)
+              : row.original.margin_buy_input ?? ""}
             onChange={(e) =>
               onMarginChange(row.original.id, "margin_buy_input", e.target.value)
             }
+            onBlur={(e) => {
+              if (typeof row.original.margin_buy_input === "string" && e.target.value !== "" && Number.isFinite(Number(e.target.value))) {
+                onMarginChange(row.original.id, "margin_buy_input", Number(e.target.value).toFixed(2));
+              }
+            }}
           />
         );
       }

@@ -87,6 +87,8 @@ export default function RatePage() {
     field: "margin_sell_input" | "margin_buy_input",
     val: string
   ) => {
+    if (!/^-?\d*(\.\d{0,2})?$/.test(val)) return;
+
     setRates((prev) =>
       prev.map((item) =>
         item.id === id ? { ...item, [field]: val } : item
