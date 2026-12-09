@@ -138,6 +138,7 @@ export default function RatePage() {
         if (hasZeroMargin) {
           toast.error("Gagal", {
             description: "Margin tidak bisa bernilai nol",
+            descriptionClassName: "!text-muted-foreground text-xs font-normal",
           });
           return;
         }
@@ -168,6 +169,7 @@ export default function RatePage() {
           toast.success("Success!", {
             description:
               "Permintaan perubahan margin berhasil dikirim dan dalam proses otorisasi",
+            descriptionClassName: "!text-muted-foreground text-xs font-normal",
           });
         }
       
@@ -182,10 +184,12 @@ export default function RatePage() {
         if (message.toLowerCase().includes("unresolved margin request exist")) {
           toast.error("Gagal", {
             description: "Terdapat request perubahan margin yang belum diotorisasi",
+            descriptionClassName: "!text-muted-foreground text-xs font-normal",
           });
         } else {
           toast.error("Gagal", {
             description: "Permintaan perubahan margin gagal dikirim. Silakan coba lagi.",
+            descriptionClassName: "!text-muted-foreground text-xs font-normal",
           });
         }
     } finally {
@@ -206,11 +210,13 @@ export default function RatePage() {
       await exportRate();
       toast.success("Success", {
         description: "Laporan PDF rate berhasil diunduh.",
+        descriptionClassName: "!text-muted-foreground text-xs font-normal",
       });
     } catch (error) {
       console.error("Failed to export PDF:", error);
       toast.error("Gagal", {
         description: "Gagal mengunduh laporan PDF. Silakan coba lagi.",
+        descriptionClassName: "!text-muted-foreground text-xs font-normal",
       });
     }
   };
