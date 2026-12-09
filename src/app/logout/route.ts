@@ -20,7 +20,7 @@ export function POST(request: NextRequest) {
       url.searchParams.set("client_id", config.clientId);
       url.searchParams.set(
             "post_logout_redirect_uri",
-            new URL("/remittance/auth/login", config.portal).href,
+            new URL("/portal/login", config.portal).href,
       );
       if (session) url.searchParams.set("id_token_hint", session.idToken);
       const response = NextResponse.redirect(url, 303);
