@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import {
+  LayoutDashboardIcon,
   UserRoundIcon,
   LogOutIcon,
   ChevronDownIcon,
@@ -39,7 +40,17 @@ export function NavUser() {
   // }
 
   return (
-    <div className="flex items-center justify-end border-b bg-background px-6 py-3">
+    <div className="flex items-center justify-end gap-3 border-b bg-background px-6 py-3">
+      <Button
+        asChild
+        variant="outline"
+        className="gap-2 rounded-lg bg-muted/50 text-xs text-primary hover:text-primary sm:px-3"
+      >
+        <a href="/portal/dashboard" aria-label="Pilihan Modul">
+          <LayoutDashboardIcon aria-hidden="true" />
+          <span className="hidden sm:inline">Pilihan Modul</span>
+        </a>
+      </Button>
       <div className="flex items-center gap-3">
         <div className="flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
           <UserRoundIcon className="size-5" />
