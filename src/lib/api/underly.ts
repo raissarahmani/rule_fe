@@ -35,6 +35,7 @@ export type UnderlyResponse = {
       doc_status: string;
       is_active: boolean;
       channel: string;
+      note: string;
       user_submit: string;
       user_approve: string;
       created_at: string;
