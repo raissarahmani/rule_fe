@@ -79,21 +79,30 @@ export default function UnderlyDetailPage({ params }: PageProps) {
             fetchData();
       }, [docId]);
 
+      const toIsoExpiryOrNull = (dateStr: string): string | null => {
+          const trimmed = dateStr.trim();
+          if (!trimmed) return null;
+          const parsed = new Date(trimmed);
+          if (isNaN(parsed.getTime())) return null;
+          return parsed.toISOString();
+      };
+
       const handleUpdateStatus = async (status: "APPROVED" | "REJECTED") => {
             if (!docId || !data || !canApprove(user, "underlying")) return;
 
             try {
                   setIsSubmitting(true);
 
-                  const finalExpiry = isExpirySame
-                        ? (data.expiry_date ?? "")
-                        : expiryDate;
+                  const isApprove = status === "APPROVED";
 
-                  const strExpiry = new Date(finalExpiry).toISOString();
+                  const rawExpiry = isApprove
+                      ? (isExpirySame ? (data.expiry_date ?? "") : expiryDate)
+                      : "";
+                  const strExpiry = isApprove ? toIsoExpiryOrNull(rawExpiry) : null;
 
-                  const finalAmount = isLimitSame
-                        ? (data.amount_submitted ?? 0)
-                        : Number(amountApproved);
+                  const finalAmount = isApprove
+                      ? (isLimitSame ? (data.amount_submitted ?? 0) : Number(amountApproved) || 0)
+                      : 0;
 
                   const payload: UpdateStatusUnderlyRequest = {
                         doc_id: docId,
@@ -105,7 +114,6 @@ export default function UnderlyDetailPage({ params }: PageProps) {
 
                   await updateStatusUnderly(payload);
 
-                  const isApprove = status === "APPROVED";
                   toast.success(
                         isApprove
                               ? "Dokumen underlying berhasil disetujui"

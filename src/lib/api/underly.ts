@@ -8,8 +8,8 @@ export type UnderlyParam = {
 export interface UpdateStatusUnderlyRequest {
       doc_id: string;
       status: string;
-      expiry_date: string;
-      amount_approved: number;
+      expiry_date?: string | null;
+      amount_approved?: number;
       note?: string;
 }
 
@@ -29,7 +29,7 @@ export type UnderlyResponse = {
       amount_submitted: number;
       amount_approved: number;
       ccy: string;
-      expiry_date: string;
+      expiry_date: string | null;
       path_to_file: string[];
       trx_direction: string;
       doc_status: string;
@@ -80,7 +80,7 @@ export type UnderlyHistoryResponse = {
   DocNo: string;
   DocDate: string;
   PathToFile: string[];
-  ExpiryDate : string;
+  ExpiryDate : string | null;
 }
 
 export type UnderlyStatResponse = {
