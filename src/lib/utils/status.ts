@@ -1,6 +1,6 @@
 import { UnderlyResponse, UnderlyHistoryResponse } from "../api/underly";
 
-export type StandardStatus = "PENDING" | "APPROVED" | "REJECTED" | "CANCELLED" | "-";
+export type StandardStatus = "PENDING" | "APPROVED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "-";
 
 export function getUnderlyStatus(
   item: UnderlyResponse | UnderlyHistoryResponse
@@ -15,6 +15,8 @@ export function getUnderlyStatus(
         return "REJECTED";
       case "CANCELLED":
         return "CANCELLED";
+      case "EXPIRED":
+        return "EXPIRED";
       default:
         return "-";
     }
@@ -30,6 +32,8 @@ export function getUnderlyStatus(
       return "REJECTED";
     case "CANCELLED":
       return "CANCELLED";
+    case "EXPIRED":
+      return "EXPIRED";
     default:
       return "-";
   }

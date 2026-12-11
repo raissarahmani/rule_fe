@@ -97,6 +97,12 @@ export const columns: ColumnDef<UnderlyResponse>[] = [
                                           Menunggu Otorisasi
                                     </p>
                               );
+                        case "EXPIRED":
+                              return (
+                                    <p className="font-medium text-gray-500">
+                                          Expired
+                                    </p>
+                              );
                         default:
                               return <p className="font-medium">-</p>;
                   }
@@ -211,7 +217,7 @@ export const historyColumns: ColumnDef<UnderlyHistoryResponse>[] = [
                                     </p>
                               );
                         default:
-                              return <p className="font-medium">-</p>;
+                              return <p className="font-medium text-gray-500">Expired</p>;
                   }
             },
       },
