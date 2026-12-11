@@ -34,7 +34,7 @@ export function formatDateTime(dateString: string | Date): string {
   return `${day} ${month} ${year} ${hour}.${minute}`;
 }
 
-export function formatDate(dateString: string | Date): string {
+export function formatDate(dateString: string | Date | null): string {
   if (!dateString) return "-";
   
   const date = new Date(dateString);

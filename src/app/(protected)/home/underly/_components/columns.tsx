@@ -170,8 +170,7 @@ export const historyColumns: ColumnDef<UnderlyHistoryResponse>[] = [
             accessorKey: "ExpiryDate",
             header: "Tanggal Jatuh Tempo",
             cell: ({ row }) => {
-                  const expiryDate = row.getValue("ExpiryDate") as string;
-                  return expiryDate ? formatDate(expiryDate) : "-";
+                  return formatDate(row.original.ExpiryDate);
             },
       },
       {
