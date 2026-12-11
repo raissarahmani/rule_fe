@@ -55,6 +55,18 @@ const formatDateDisplay = (dateStr: string | undefined | null): string => {
   return `${month}/${day}/${year}`;
 };
 
+const getMinExpiryDate = (): string => {
+  const tomorrow = new Date();
+  tomorrow.setHours(0, 0, 0, 0);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  const year = tomorrow.getFullYear();
+  const month = String(tomorrow.getMonth() + 1).padStart(2, "0");
+  const day = String(tomorrow.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
 export default function UnderlyFXForm({
   data,
   expiryDate,
@@ -70,6 +82,8 @@ export default function UnderlyFXForm({
 }: UnderlyFormProps) {
   const isPending = data?.doc_status?.toLowerCase() === "pending";
   const isApproved = data?.doc_status?.toLowerCase() === "approved";
+
+  const minExpiryDate = getMinExpiryDate();
 
   const currentExpiry = isPending
     ? isExpirySame
@@ -194,8 +208,15 @@ export default function UnderlyFXForm({
           <Label>Tanggal Jatuh Tempo</Label>
           <Input
             type="date"
+            min={minExpiryDate}
             value={currentExpiry}
-            onChange={(e) => setExpiryDate(e.target.value)}
+            onChange={(e) => {
+              const selected = e.target.value;
+              if (selected && selected < minExpiryDate) {
+                return;
+              }
+              setExpiryDate(selected);
+            }}
             disabled={!isPending || isExpirySame}
           />
           <div className="flex items-center gap-2 pt-1">
