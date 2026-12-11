@@ -82,6 +82,7 @@ export default function UnderlyFXForm({
 }: UnderlyFormProps) {
   const isPending = data?.doc_status?.toLowerCase() === "pending";
   const isApproved = data?.doc_status?.toLowerCase() === "approved";
+  const isRejected = data?.doc_status?.toLowerCase() === "rejected";
 
   const minExpiryDate = getMinExpiryDate();
 
@@ -93,10 +94,10 @@ export default function UnderlyFXForm({
 
   const currentAmount = isPending
     ? isLimitSame
-      ? (data?.amount_submitted ?? "")
+      ? (data?.amount_submitted ?? 0)
       : amountApproved
-    : isApproved && data?.amount_approved !== undefined
-    ? data.amount_approved
+    : isApproved || isRejected
+    ? (data?.amount_approved ?? 0)
     : amountApproved;
 
   const formattedAmount = formatNumber(currentAmount);
