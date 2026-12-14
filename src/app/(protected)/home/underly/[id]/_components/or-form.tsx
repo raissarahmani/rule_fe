@@ -12,6 +12,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { UnderlyResponse } from "@/lib/api/underly";
+import { isZeroDateValue } from "@/lib/utils/date";
 
 interface UnderlyFormProps {
   data: UnderlyResponse | null;
@@ -67,6 +68,23 @@ const getMinExpiryDate = (): string => {
   return `${year}-${month}-${day}`;
 };
 
+const toDateInputValue = (dateStr: string | undefined | null): string => {
+  if (!dateStr || isZeroDateValue(dateStr)) return "";
+
+  const datePart = dateStr.split("T")[0];
+  if (/^\d{4}-\d{2}-\d{2}$/.test(datePart)) {
+    return datePart;
+  }
+
+  const parsed = new Date(dateStr);
+  if (isNaN(parsed.getTime()) || parsed.getFullYear() <= 1) return "";
+
+  const year = parsed.getFullYear();
+  const month = String(parsed.getMonth() + 1).padStart(2, "0");
+  const day = String(parsed.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
 export default function UnderlyORForm({
   data,
   expiryDate,
@@ -113,6 +131,8 @@ export default function UnderlyORForm({
     : isApproved && data?.amount_approved !== undefined
     ? data.amount_approved === data.amount_submitted
     : false;
+
+  const safeExpiryValue = toDateInputValue(currentExpiry);
 
   return (
     <Card className="flex flex-col gap-6 p-6">
@@ -164,7 +184,7 @@ export default function UnderlyORForm({
           <Input
             type="date"
             min={minExpiryDate}
-            value={currentExpiry}
+            value={safeExpiryValue}
             onChange={(e) => {
               const selected = e.target.value;
               if (selected && selected < minExpiryDate) {

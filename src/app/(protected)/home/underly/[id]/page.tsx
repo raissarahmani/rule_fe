@@ -65,6 +65,7 @@ export default function UnderlyDetailPage({ params }: PageProps) {
                               setAmountApproved(
                                     resDetail.amount_submitted ?? 0,
                               );
+                              setNote(resDetail.note ?? "");
                         }
                   } catch (error) {
                         console.error(
