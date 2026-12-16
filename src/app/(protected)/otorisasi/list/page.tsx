@@ -13,13 +13,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { resolveGlobalLimit } from "@/lib/api/limit";
@@ -119,7 +112,7 @@ export default function OtorisasiListPage() {
         {/* Filter and Search Bar */}
         <div className="flex flex-col w-full gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col">
-            <span className="text-sm font-medium text-muted-foreground whitespace-nowrap">
+            {/* <span className="text-sm font-medium text-muted-foreground whitespace-nowrap">
               Jenis Otorisasi:
             </span>
             <Select
@@ -134,7 +127,7 @@ export default function OtorisasiListPage() {
                 <SelectItem value="limit">Limit</SelectItem>
                 <SelectItem value="rate">Rate</SelectItem>
               </SelectContent>
-            </Select>
+            </Select> */}
           </div>
 
           <div className="relative w-1/2">
